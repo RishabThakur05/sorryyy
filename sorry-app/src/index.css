@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #0d0010;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #1a0020; }
+::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 4px; }
+
+/* ─────────────────────────────────────────
+   TYPOGRAPHY
+───────────────────────────────────────── */
+.font-playfair { font-family: 'Playfair Display', serif; }
+.font-dancing  { font-family: 'Dancing Script', cursive; }
+.font-lato     { font-family: 'Lato', sans-serif; }
+
+/* ─────────────────────────────────────────
+   GLASSMORPHISM CARD
+───────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 20px;
+}
+
+/* ─────────────────────────────────────────
+   GLOW EFFECTS
+───────────────────────────────────────── */
+.glow-pink {
+  box-shadow:
+    0 0 30px rgba(249, 168, 212, 0.4),
+    0 0 60px rgba(249, 168, 212, 0.15);
+}
+.glow-purple {
+  box-shadow:
+    0 0 30px rgba(196, 181, 253, 0.4),
+    0 0 60px rgba(196, 181, 253, 0.15);
+}
+.text-glow {
+  text-shadow:
+    0 0 20px rgba(249, 168, 212, 0.7),
+    0 0 50px rgba(249, 168, 212, 0.3);
+}
+
+/* ─────────────────────────────────────────
+   SHIMMER TEXT
+───────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #f9a8d4 0%, #c4b5fd 33%, #fda4af 66%, #f9a8d4 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ─────────────────────────────────────────
+   PULSE GLOW BUTTON
+───────────────────────────────────────── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(249, 168, 212, 0.5); }
+  50%       { box-shadow: 0 0 50px rgba(249, 168, 212, 0.9), 0 0 80px rgba(249, 168, 212, 0.3); }
+}
+.pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────
+   FLOATING HEARTS (background ambient)
+───────────────────────────────────────── */
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-110vh) rotate(25deg) scale(0.4); opacity: 0; }
+}
+.heart-float {
+  animation: floatUp linear infinite;
+  will-change: transform, opacity;
+}
+
+/* ─────────────────────────────────────────
+   TWINKLING STARS
+───────────────────────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%       { opacity: 0.9;  transform: scale(1.5); }
+}
+
+/* ─────────────────────────────────────────
+   TYPEWRITER CURSOR
+───────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.typewriter-cursor::after {
+  content: '|';
+  margin-left: 2px;
+  color: #f9a8d4;
+  animation: blink 1s step-end infinite;
+}
+
+/* ─────────────────────────────────────────
+   POLAROID CARDS
+───────────────────────────────────────── */
+.polaroid-card {
+  background: #fff;
+  padding: 12px 12px 48px 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.polaroid-card:hover {
+  box-shadow: 0 16px 48px rgba(249, 168, 212, 0.4);
+}
+
+/* ─────────────────────────────────────────
+   SECTION DIVIDER LINE
+───────────────────────────────────────── */
+.divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f9a8d4, transparent);
+  margin: 20px auto 0;
+  border: none;
+}
+
+/* ─────────────────────────────────────────
+   HERO SECTION BACKGROUND
+───────────────────────────────────────── */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(236, 72, 153, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 85%, rgba(124, 58, 237, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #0d0010 0%, #1a0020 100%);
+}
+
+/* ─────────────────────────────────────────
+   SECTION BACKGROUNDS
+───────────────────────────────────────── */
+.section-dark {
+  background: linear-gradient(180deg, #0d0018 0%, #1a0020 100%);
+}
+.section-darker {
+  background: linear-gradient(180deg, #1a0020 0%, #0d0018 100%);
+}
+.section-romantic {
+  background: linear-gradient(135deg, #1a0020 0%, #2a0030 50%, #1a0020 100%);
+}
